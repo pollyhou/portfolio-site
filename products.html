@@ -29,7 +29,7 @@
       <div class="hero-photo-wrap"><img src="polly-photo-matted.png" alt="侯小雯"></div>
       <div class="hero-text">
         <span class="hero-tag">02 / 产品与工具</span>
-        <h1>把脑子里的课程，<br>做成<span class="hl">能打开、能用、能改</span>的东西</h1>
+        <h1><span class="word" style="animation-delay:0s">把脑子里的</span><span class="word" style="animation-delay:.08s">课程，</span><br><span class="word" style="animation-delay:.16s">做成</span><span class="word hl" style="animation-delay:.24s">能打开、能用、能改</span><span class="word" style="animation-delay:.32s">的东西</span></h1>
         <p class="hero-sub">AI 产品、Skill、小程序、内容系统——都是同一条线的不同形态。</p>
       </div>
     </div>
@@ -116,11 +116,42 @@
 </footer>
 
 <script>
+  // Progress bar
+  const bar = document.createElement('div');
+  bar.className = 'progress-bar';
+  document.body.prepend(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+
+  // Hero parallax
+  const photoWrap = document.querySelector('.hero-photo-wrap');
+  const photoImg = document.querySelector('.hero-photo-wrap img');
+  if (photoWrap) {
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - .5) * 20;
+      const y = (e.clientY / window.innerHeight - .5) * 12;
+      photoWrap.style.transform = `translate(${x*.3}px,${y*.3}px)`;
+      if (photoImg) photoImg.style.transform = `translate(${-x*.5}px,${-y*.5}px)`;
+    });
+  }
+
+  // Scroll reveal
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        const num = e.target.querySelector?.('.num');
+        if (num) num.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.product, .section-head').forEach(el => {
-    el.classList.add('reveal'); io.observe(el);
+
+  document.querySelectorAll('.product, .section-head').forEach((el, i) => {
+    el.classList.add(i % 2 ? 'reveal-left' : 'reveal-right');
+    io.observe(el);
   });
 </script>
 

@@ -29,7 +29,7 @@
       <div class="hero-photo-wrap"><img src="polly-photo-matted.png" alt="侯小雯"></div>
       <div class="hero-text">
         <span class="hero-tag">03 / 关于我</span>
-        <h1>教技术的出身，<br>但不想站台上讲课</h1>
+        <h1><span class="word" style="animation-delay:0s">教技术的</span><span class="word" style="animation-delay:.08s">出身，</span><br><span class="word" style="animation-delay:.16s">但不想</span><span class="word" style="animation-delay:.24s">站台上讲课</span></h1>
         <p class="hero-sub">我更喜欢在后面，把课程设计好。让人因为设计而成长，不是因为演讲精彩。</p>
       </div>
     </div>
@@ -92,11 +92,42 @@
 </footer>
 
 <script>
+  // Progress bar
+  const bar = document.createElement('div');
+  bar.className = 'progress-bar';
+  document.body.prepend(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+
+  // Hero parallax
+  const photoWrap = document.querySelector('.hero-photo-wrap');
+  const photoImg = document.querySelector('.hero-photo-wrap img');
+  if (photoWrap) {
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - .5) * 20;
+      const y = (e.clientY / window.innerHeight - .5) * 12;
+      photoWrap.style.transform = `translate(${x*.3}px,${y*.3}px)`;
+      if (photoImg) photoImg.style.transform = `translate(${-x*.5}px,${-y*.5}px)`;
+    });
+  }
+
+  // Scroll reveal
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        const num = e.target.querySelector?.('.num');
+        if (num) num.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.card, .section-head, .pos').forEach(el => {
-    el.classList.add('reveal'); io.observe(el);
+
+  document.querySelectorAll('.card, .section-head, .pos').forEach((el, i) => {
+    el.classList.add(i % 2 ? 'reveal-left' : 'reveal-right');
+    io.observe(el);
   });
 </script>
 

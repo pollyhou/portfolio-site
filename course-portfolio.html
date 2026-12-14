@@ -29,7 +29,7 @@
       <div class="hero-photo-wrap"><img src="polly-photo-matted.png" alt="侯小雯"></div>
       <div class="hero-text">
         <span class="hero-tag">01 / 课程开发作品集</span>
-        <h1>我帮人把复杂的知识，<br>拆成<span class="hl">能学会、能练手、能知道差在哪</span>的东西</h1>
+        <h1><span class="word" style="animation-delay:0s">我帮人把</span><span class="word" style="animation-delay:.08s">复杂的</span><span class="word" style="animation-delay:.16s">知识，</span><br><span class="word" style="animation-delay:.24s">拆成</span><span class="word hl" style="animation-delay:.32s">能学会、能练手、能知道差在哪</span><span class="word" style="animation-delay:.40s">的东西</span></h1>
         <p class="hero-sub">AI 跑得快，但什么是「好」得我说了算。</p>
         <p class="hero-meta">方向：课程研发 / 学习体验设计（幕后）</p>
       </div>
@@ -166,11 +166,53 @@
 </footer>
 
 <script>
+  // Progress bar
+  const bar = document.createElement('div');
+  bar.className = 'progress-bar';
+  document.body.prepend(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+
+  // Hero parallax
+  const photoWrap = document.querySelector('.hero-photo-wrap');
+  const photoImg = document.querySelector('.hero-photo-wrap img');
+  if (photoWrap) {
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - .5) * 20;
+      const y = (e.clientY / window.innerHeight - .5) * 12;
+      photoWrap.style.transform = `translate(${x*.3}px,${y*.3}px)`;
+      if (photoImg) photoImg.style.transform = `translate(${-x*.5}px,${-y*.5}px)`;
+    });
+  }
+
+  // Scroll reveal
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        const num = e.target.querySelector?.('.num');
+        if (num) num.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.principle, .work, .section-head, .pos').forEach(el => {
-    el.classList.add('reveal'); io.observe(el);
+
+  document.querySelectorAll('.principle, .work, .section-head, .pos').forEach((el, i) => {
+    el.classList.add(i % 2 ? 'reveal-left' : 'reveal-right');
+    io.observe(el);
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.more a, .contact-row a').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2;
+      const y = e.clientY - r.top - r.height/2;
+      btn.style.transform = `translate(${x*.25}px,${y*.25}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
 </script>
 
