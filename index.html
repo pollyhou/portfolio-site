@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>侯小雯｜AI 学习设计师 · 作品集</title>
+  <meta name="description" content="侯小雯，AI 学习设计师。马来亚大学教育技术硕士，用 AI 设计学习体验——课程开发与产品工具两条线。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="wrap">
+    <a class="brand" href="index.html">侯小雯 <small>POLLY HOU</small></a>
+    <div class="menu-items">
+      <a href="index.html" class="active">首页</a>
+      <a href="course-portfolio.html">课程开发作品集</a>
+      <a href="products.html">产品与工具</a>
+      <a href="about.html">关于我</a>
+      <a href="contact.html">联系</a>
+    </div>
+    <button class="menu-toggle" onclick="document.querySelector('.menu-items').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img class="hero-photo" src="polly-photo.png" alt="侯小雯">
+      <div class="hero-text">
+        <span class="hero-tag">AI 学习设计师 · 作品集</span>
+        <h1>把复杂的知识，<br>设计成<span class="hl">人人可学 · 可练 · 可反馈</span>的学习系统</h1>
+        <p class="hero-sub">用 AI 放大设计效率，用评价标准守住质量。</p>
+        <p class="hero-meta">马来亚大学（UM）教育技术硕士 · 上海师大本科 · ICT 教师 2 年</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><span class="num">01</span><h2>我做两件事</h2></div>
+      <div class="thread-grid">
+        <a class="thread-card" href="course-portfolio.html">
+          <span class="thread-no">01</span>
+          <h3>课程开发作品集</h3>
+          <p>从理念到案例——我的设计原则、4 个核心课程设计项目、能力证据矩阵。</p>
+          <span class="thread-link">进入 →</span>
+        </a>
+        <a class="thread-card" href="products.html">
+          <span class="thread-no">02</span>
+          <h3>产品与工具</h3>
+          <p>把学习体验做成能用的东西——AI 产品、Skill、小程序、内容系统。</p>
+          <span class="thread-link">进入 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><span class="num">02</span><h2>我的设计原则</h2></div>
+      <div class="principle-list">
+        <div class="principle">
+          <span class="p-no">1</span>
+          <div><h3>学习者第一</h3><p>从真实学习者的一手洞察出发——每个项目先访谈、再动笔。</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-no">2</span>
+          <div><h3>结构先行</h3><p>先搭体系、再填内容——先做框架和路径，再做单节课。</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-no">3</span>
+          <div><h3>可评价即设计</h3><p>每个学习目标都配评价标准——任务必配量规，课程必配测评。</p></div>
+        </div>
+        <div class="principle">
+          <span class="p-no">4</span>
+          <div><h3>AI 增强而非替代</h3><p>用 AI 生成初稿，人来核验、迭代、守质量。</p></div>
+        </div>
+        <div class="principle wide">
+          <span class="p-no">5</span>
+          <div><h3>闭环迭代</h3><p>设计 → 验证 → 反馈 → 再设计。学习不是一次性交付，是持续进化。</p></div>
+        </div>
+      </div>
+      <p class="more"><a href="course-portfolio.html">完整的设计原则与案例 →</a></p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <p>有想法？<a href="contact.html">来聊聊。</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fn">侯小雯 · Polly Hou</p>
+    <p>马来亚大学（UM）教育技术硕士 ｜ AI 学习设计师</p>
+    <p class="line">邮箱：<a href="mailto:Pollyhou123@gmail.com">Pollyhou123@gmail.com</a> ｜ 电话：199 1694 8172</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.principle, .thread-card, .section-head').forEach(el => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我｜侯小雯 · AI 学习设计师</title>
+  <meta name="description" content="侯小雯，马来亚大学教育技术硕士，AI 学习设计师。专注幕后学习设计——课程体系、评价标准、AI 教育应用与用户洞察。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="wrap">
+    <a class="brand" href="index.html">侯小雯 <small>POLLY HOU</small></a>
+    <div class="menu-items">
+      <a href="index.html">首页</a>
+      <a href="course-portfolio.html">课程开发作品集</a>
+      <a href="products.html">产品与工具</a>
+      <a href="about.html" class="active">关于我</a>
+      <a href="contact.html">联系</a>
+    </div>
+    <button class="menu-toggle" onclick="document.querySelector('.menu-items').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img class="hero-photo" src="polly-photo.png" alt="侯小雯">
+      <div class="hero-text">
+        <span class="hero-tag">03 / 关于我</span>
+        <h1>教育技术出身，<br>做<span class="hl">幕后</span>的学习设计</h1>
+        <p class="hero-sub">我的成就感来自「看到一个人因为我的设计而成长」，而不是站在台上。</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><span class="num">01</span><h2>背景</h2></div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>教育背景</h3>
+          <div class="edu-item">
+            <div class="school">马来亚大学（UM）</div>
+            <div class="detail">教育技术 硕士 · 2024.03 – 2025.08</div>
+          </div>
+          <div class="edu-item">
+            <div class="school">上海师范大学</div>
+            <div class="detail">教育技术 学士 · 2017.10 – 2021.07</div>
+          </div>
+          <div class="edu-item">
+            <div class="school">ICT 教师 2 年</div>
+            <div class="detail">一线教学经验，理解真实课堂中的学习者</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>我能做什么</h3>
+          <ul>
+            <li>课程体系设计</li>
+            <li>教学材料开发</li>
+            <li>评价标准 / 量规设计</li>
+            <li>用户洞察与需求分析</li>
+            <li>AI 教育应用</li>
+            <li>数字化内容创作</li>
+            <li>培训运营与效果评估</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><span class="num">02</span><h2>为什么是幕后</h2></div>
+      <div class="pos">
+        <h3>专注课程与学习体验的设计，而非一对多授课</h3>
+        <p>我的盖洛普优势前 10 中，<b>战略思维与关系建立各占 4 项</b>：学习、体谅、思维、完美、交往、和谐、搜集、伯乐、统筹、战略。</p>
+        <p>这意味着我擅长快速吃透新领域、理解具体一个学习者、把碎片知识架构化并配好评价标准、看到并发展个体的潜能。</p>
+        <p>完整的案例与设计逻辑见 <a href="course-portfolio.html" style="color:var(--accent);font-weight:600">课程开发作品集 →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fn">侯小雯 · Polly Hou</p>
+    <p>马来亚大学（UM）教育技术硕士 ｜ AI 学习设计师</p>
+    <p class="line">邮箱：<a href="mailto:Pollyhou123@gmail.com">Pollyhou123@gmail.com</a> ｜ 电话：199 1694 8172</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.card, .section-head, .pos').forEach(el => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+</script>
+
+</body>
+</html>

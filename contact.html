@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系｜侯小雯 · AI 学习设计师</title>
+  <meta name="description" content="侯小雯的联系方式：邮箱 Pollyhou123@gmail.com，电话 199 1694 8172。欢迎课程研发、学习体验设计方向的交流。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="wrap">
+    <a class="brand" href="index.html">侯小雯 <small>POLLY HOU</small></a>
+    <div class="menu-items">
+      <a href="index.html">首页</a>
+      <a href="course-portfolio.html">课程开发作品集</a>
+      <a href="products.html">产品与工具</a>
+      <a href="about.html">关于我</a>
+      <a href="contact.html" class="active">联系</a>
+    </div>
+    <button class="menu-toggle" onclick="document.querySelector('.menu-items').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+  <section style="padding:100px 0">
+    <div class="wrap contact-wrap">
+      <p class="big">有课程研发、学习体验设计方面的想法，<br>或者只是想聊聊 AI 怎么做教育——<br>来聊聊。</p>
+      <div class="contact-row">
+        <a href="mailto:Pollyhou123@gmail.com">邮件 Pollyhou123@gmail.com</a>
+        <a href="tel:19916948172" class="sec">致电 199 1694 8172</a>
+      </div>
+      <div class="socials">
+        GitHub：<a href="https://github.com/pollyhou" target="_blank" rel="noopener">@pollyhou</a> ｜
+        作品集主页：<a href="https://pollyhou.github.io/portfolio-site/" target="_blank" rel="noopener">pollyhou.github.io</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fn">侯小雯 · Polly Hou</p>
+    <p>马来亚大学（UM）教育技术硕士 ｜ AI 学习设计师</p>
+    <p class="line">邮箱：<a href="mailto:Pollyhou123@gmail.com">Pollyhou123@gmail.com</a> ｜ 电话：199 1694 8172</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.contact-wrap').forEach(el => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+</script>
+
+</body>
+</html>
